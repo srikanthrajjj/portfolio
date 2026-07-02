@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface-base: #000000;
+  --color-surface-muted: #ebedec;
+  --color-surface-strong: #729e84;
+  --color-text-primary: #212121;
+  --color-text-secondary: #fdfdfd;
+  --color-text-tertiary: #9e9eff;
+  --color-text-inverse: #ffffff;
+
+  --font-primary: "Space Grotesk", sans-serif;
+  --font-display: "Thunder-LC", "Thunder", "Bricolage Grotesque", sans-serif;
+}
+
+body {
+  background-color: var(--color-surface-base);
+  color: var(--color-text-secondary);
+  font-family: var(--font-primary);
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+::selection {
+  background-color: var(--color-surface-strong);
+  color: var(--color-text-primary);
+}

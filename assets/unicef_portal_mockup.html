@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>UNICEF New Website Request Portal</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb}
+.header{height:60px;background:#00AEEF;color:#fff;display:flex;align-items:center;padding:0 20px;font-size:24px;font-weight:bold}
+.container{display:flex;height:calc(100vh - 60px)}
+.sidebar{width:250px;background:#fff;border-right:1px solid #ddd;padding:20px}
+.sidebar h3{color:#00AEEF}
+.nav{padding:10px;border-radius:8px;margin:6px 0;cursor:pointer}
+.nav:hover,.active{background:#e8f6fd}
+.main{flex:1;padding:24px;overflow:auto}
+.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.hidden{display:none}
+input,select,textarea{width:100%;padding:10px;margin-top:8px;margin-bottom:14px;border:1px solid #ccc;border-radius:6px}
+button{background:#00AEEF;color:white;border:none;padding:12px 20px;border-radius:8px;cursor:pointer}
+.steps{display:flex;gap:10px;margin-bottom:20px}
+.step{padding:8px 12px;background:#e8f6fd;border-radius:20px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.status{padding:10px;background:#eef9ff;border-left:4px solid #00AEEF;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="header">UNICEF • Web & Communication Portal</div>
+<div class="container">
+<div class="sidebar">
+<h3>Dashboard</h3>
+<div class="nav active" onclick="showPage('home')">🏠 Home</div>
+<div class="nav" onclick="showPage('wizard')">🌐 Create New Website</div>
+<div class="nav">📋 My Requests</div>
+<div class="nav">🎨 Design Request</div>
+<div class="nav">🛠 Drupal Support</div>
+</div>
+
+<div class="main">
+<div id="home">
+<div class="card">
+<h2>What would you like to do today?</h2>
+<div class="grid">
+<button onclick="showPage('wizard')">Create New Website</button>
+<button>Design Request</button>
+<button>Drupal Support</button>
+<button>Governance Support</button>
+</div>
+<h3 style="margin-top:30px">My Active Requests</h3>
+<div class="status">REQ-12345 • New Campaign Website • Governance Approval</div>
+</div>
+</div>
+
+<div id="wizard" class="hidden">
+<div class="card">
+<h2>Create New Website</h2>
+<div class="steps">
+<div class="step">1 Need</div>
+<div class="step">2 Details</div>
+<div class="step">3 Branding</div>
+<div class="step">4 Domain</div>
+<div class="step">5 Review</div>
+</div>
+
+<label>Website Type</label>
+<select>
+<option>Campaign Website</option>
+<option>Microsite</option>
+<option>Event Website</option>
+</select>
+
+<label>Website Name</label>
+<input placeholder="Enter website name">
+
+<label>Purpose</label>
+<textarea placeholder="What is this website for?"></textarea>
+
+<label>Need Branding?</label>
+<select>
+<option>Yes</option>
+<option>No</option>
+</select>
+
+<label>Need Custom Domain?</label>
+<select>
+<option>Yes</option>
+<option>No</option>
+</select>
+
+<label>Project Owner</label>
+<input placeholder="Owner name">
+
+<button onclick="submitReq()">Submit Request</button>
+
+<div id="result" class="hidden">
+<hr>
+<h3>Request Submitted ✅</h3>
+<div class="status">Submitted</div>
+<div class="status">Governance Review</div>
+<div class="status">Approvals</div>
+<div class="status">Site Setup</div>
+<div class="status">Launch</div>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+<script>
+function showPage(id){
+document.getElementById('home').classList.add('hidden');
+document.getElementById('wizard').classList.add('hidden');
+document.getElementById(id).classList.remove('hidden');
+}
+function submitReq(){
+document.getElementById('result').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
